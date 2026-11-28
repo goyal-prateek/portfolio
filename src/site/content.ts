@@ -96,7 +96,7 @@ export const site = {
     body: "Open a failed run. Hold the evidence constant. Test one change at a time. Then verify the real fix with no overrides and save it as a regression.",
     href: "https://debrix.io",
     logoSrc: "/projects/debrix-logo.svg",
-    status: "Controlled early access",
+    status: "Open source · MIT licensed",
     role: "Founder & builder",
     principles: ["Local-first", "IDE-native", "Evidence-first"],
   },
