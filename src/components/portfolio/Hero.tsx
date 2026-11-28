@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Linkedin, Mail, MapPin } from 'lucide-react'
+import { Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import { site } from '../../site/content'
 import { Avatar } from './Avatar'
 
@@ -33,30 +33,6 @@ export function Hero() {
           <p className="mx-auto mt-6 max-w-[min(100%,65ch)] text-pretty text-base leading-relaxed text-(--muted-foreground) sm:mx-0">
             {site.headline}
           </p>
-
-          <div className="mt-5 flex justify-center sm:justify-start">
-            <a
-              href={site.featuredProject.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="group inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-(--border) bg-(--card) px-3 py-2 text-sm text-(--foreground) shadow-(--shadow-card) transition-[border-color,box-shadow] duration-200 ease-out hover:border-(--accent)/45 hover:shadow-(--shadow-card-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring)"
-            >
-              <img
-                src={site.featuredProject.logoSrc}
-                alt=""
-                width="24"
-                height="24"
-                className="size-6 shrink-0 rounded-md"
-              />
-              <span className="text-(--muted-foreground)">Now building</span>
-              <span className="font-semibold">{site.featuredProject.title}</span>
-              <ExternalLink
-                className="size-3.5 shrink-0 text-(--muted-foreground) transition-colors group-hover:text-(--accent)"
-                strokeWidth={1.75}
-                aria-hidden
-              />
-            </a>
-          </div>
 
           <ul className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center md:justify-start lg:mx-0">
             <li className="w-full sm:w-auto">

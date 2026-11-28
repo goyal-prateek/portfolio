@@ -1,52 +1,63 @@
-# Prateek Goyal Portfolio
+# Prateek Goyal — Portfolio
 
-Personal portfolio built with React, TypeScript, Vite, and Tailwind CSS. The site highlights experience, skills, education, competitive programming profiles, and contact links in a clean single-page layout.
+Personal portfolio for Prateek Goyal, a software engineer focused on reliable AI systems, product engineering, and developer tools.
 
-## Stack
+**Live site: [prateeklab.com](https://prateeklab.com)**
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS 4
-- ESLint
-- Husky + lint-staged
+The site brings together professional experience, skills, education, independent projects including [Debrix](https://debrix.io), small experiments, competitive programming profiles, and contact links.
+
+## Built with
+
+- React and TypeScript for components and content.
+- Vite for development and production builds.
+- Tailwind CSS 4 for styling.
+- React Three Fiber, Drei, and Three.js for the interactive avatar and skills scenes.
+- ESLint, Husky, and lint-staged for code quality.
+
+Production pages are prerendered to static HTML. Small browser scripts handle navigation and interaction, while the 3D scenes load separately with static fallbacks.
 
 ## Local development
 
-```bash
-pnpm install
+Use Node.js 22 and pnpm 10.12.4 to match CI.
+
+```sh
+git clone https://github.com/goyal-prateek/portfolio.git
+cd portfolio
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The app starts on Vite's local dev server. Build a production bundle with:
+Open the local URL printed by Vite. No environment variables are required to run the site locally.
 
-```bash
-pnpm build
-pnpm preview
+## Commands
+
+```sh
+pnpm lint     # Run ESLint
+pnpm build    # Type-check, build client/server bundles, and prerender HTML
+pnpm preview  # Serve the production build locally
 ```
 
-## Scripts
+The final deployable site is written to `dist/`. The temporary server bundle is removed after prerendering. A pre-commit hook runs ESLint on staged TypeScript files.
 
-- `pnpm dev` starts the local development server.
-- `pnpm build` creates the production build.
-- `pnpm preview` serves the production build locally.
-- `pnpm lint` runs ESLint across the project.
+## Project layout
 
-## Pre-commit linting
+```text
+src/site/content.ts         Portfolio text, links, experience, and project data
+src/components/portfolio/   Page sections and interactive components
+src/site.ts                 Production browser interactions
+src/entry-server.tsx        Static HTML rendering entry point
+public/                     Images, 3D models, icons, and other static assets
+scripts/prerender.mjs        Production prerender step
+infra/cloudfront/           CloudFront request handling
+.github/workflows/          CI and production deployment
+```
 
-This repo uses Husky and lint-staged to run ESLint on staged `*.ts` and `*.tsx` files before each commit.
-
-## Repository
-
-GitHub: [goyal-prateek/portfolio](https://github.com/goyal-prateek/portfolio)
+To update portfolio content, start with `src/site/content.ts`. The page sections live in `src/components/portfolio/`.
 
 ## Deployment
 
-The production site is a static Vite build hosted in the private
-`portfolio-390445022785-ap-south-1` S3 bucket and served through CloudFront.
-`https://prateeklab.com` is canonical; `https://www.prateeklab.com` permanently
-redirects to the matching apex URL.
+The portfolio is deployed at **[https://prateeklab.com](https://prateeklab.com)** using Amazon S3 and CloudFront. `www.prateeklab.com` redirects to the canonical apex domain.
 
-Pull requests run lint and a production build. A successful push to `main`
-uploads that exact build artifact through GitHub OIDC, applies immutable cache
-headers to hashed assets, and waits for the CloudFront invalidation to finish.
+Pull requests run lint and a production build. Changes merged to `main` deploy automatically after those checks pass. GitHub Actions uploads the verified build using AWS OIDC, applies cache headers, and waits for CloudFront invalidation to complete.
+
+Deployment configuration lives in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The workflow uses the repository variables `AWS_REGION`, `AWS_S3_BUCKET`, and `CLOUDFRONT_DISTRIBUTION_ID`, plus its configured deployment role.
