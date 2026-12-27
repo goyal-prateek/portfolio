@@ -2,13 +2,11 @@ import { Menu, X } from 'lucide-react'
 import { site } from '../../site/content'
 
 const nav = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#education', label: 'Education' },
   { href: '#work', label: 'Work' },
-  { href: '#toy-projects', label: 'Experiments' },
-  { href: '#profiles', label: 'Profiles' },
+  { href: '#experiments', label: 'Experiments' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#about', label: 'About' },
+  { href: '#open-to', label: 'Open to' },
 ] as const
 
 export function Header() {

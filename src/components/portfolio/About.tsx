@@ -11,7 +11,7 @@ export function About() {
         <h2 className="font-display text-2xl font-semibold tracking-tight text-(--foreground) sm:text-3xl">
           About
         </h2>
-        <div className="mt-6 max-w-[min(100%,65ch)] space-y-4 text-pretty text-base leading-relaxed text-(--muted-foreground) lg:max-w-none">
+        <div className="mt-6 max-w-[min(100%,68ch)] space-y-4 text-pretty text-base leading-relaxed text-(--muted-foreground)">
           {site.about.map((p) => (
             <p key={p}>{p}</p>
           ))}

@@ -1,13 +1,12 @@
 import { About } from './components/portfolio/About'
-import { Education } from './components/portfolio/Education'
 import { Experience } from './components/portfolio/Experience'
+import { Experiments } from './components/portfolio/Experiments'
 import { Footer } from './components/portfolio/Footer'
 import { Header } from './components/portfolio/Header'
 import { Hero } from './components/portfolio/Hero'
-import { IndependentWork } from './components/portfolio/IndependentWork'
-import { Profiles } from './components/portfolio/Profiles'
-import { Skills } from './components/portfolio/Skills'
-import { ToyProjects } from './components/portfolio/ToyProjects'
+import { OpenTo } from './components/portfolio/OpenTo'
+import { SelectedWork } from './components/portfolio/SelectedWork'
+import { WhatIDo } from './components/portfolio/WhatIDo'
 
 export default function App() {
   return (
@@ -21,13 +20,12 @@ export default function App() {
       <Header />
       <main id="main" className="min-w-0">
         <Hero />
-        <About />
+        <WhatIDo />
+        <SelectedWork />
+        <Experiments />
         <Experience />
-        <Skills />
-        <Education />
-        <IndependentWork />
-        <ToyProjects />
-        <Profiles />
+        <About />
+        <OpenTo />
         <Footer />
       </main>
     </div>
