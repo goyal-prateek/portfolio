@@ -84,7 +84,7 @@ jobs:
       id-token: write
     env:
       AWS_REGION: ${{ vars.AWS_REGION }}
-      AWS_ROLE_ARN: arn:aws:iam::390445022785:role/portfolio-github-deploy
+      AWS_ROLE_ARN: arn:aws:iam::059072687788:role/portfolio-github-deploy
       S3_BUCKET: ${{ vars.AWS_S3_BUCKET }}
       CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
 
@@ -101,6 +101,7 @@ jobs:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           role-session-name: portfolio-${{ github.run_id }}
           aws-region: ${{ env.AWS_REGION }}
+          allowed-account-ids: '059072687788'
 
       - name: Deploy revalidated documents
         run: |
